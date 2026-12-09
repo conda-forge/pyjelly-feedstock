@@ -4,9 +4,7 @@ schema_version: 1
 context:
   version: "0.9.2"
   mypy_min: "2.4"
-  protobuf_min: "6.30.0"
-  # TODO: remove if/when oldest supported is available
-  protobuf_check_min: "6.31.1"
+  protobuf_min: "6.33.5"
   # tests use `Dataset.default_graph`
   rdflib_check_min: "7.3"
 
@@ -80,7 +78,7 @@ tests:
         - hypothesis
         - inline-snapshot
         - pip
-        - protobuf ${{ protobuf_check_min ~ "." if match(python, "<3.15") }}*
+        - protobuf ${{ protobuf_min }}.*
         - pytest >=8.3.4,<9.2.0
         - pytest-mock
         - pytest-subtests
