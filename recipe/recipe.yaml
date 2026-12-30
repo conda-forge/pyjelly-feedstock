@@ -2,8 +2,9 @@
 schema_version: 1
 
 context:
-  version: "0.9.2"
+  version: "0.9.3"
   mypy_min: "2.4"
+  mypy_max: "2.6"
   protobuf_min: "6.33.5"
   # tests use `Dataset.default_graph`
   rdflib_check_min: "7.3"
@@ -14,7 +15,7 @@ package:
 
 source:
   - url: https://files.pythonhosted.org/packages/source/p/pyjelly/pyjelly-${{ version }}.tar.gz
-    sha256: ace0803567c9bd30314a65fe6d015592628b4927f1c3519c19fd1106e72dce7f
+    sha256: 46716944f77a5bb6ad08cb62ae2be3397e164fe0dfea16c002751ef7c7c817fc
     target_directory: dist
 
   - url: https://github.com/Jelly-RDF/jelly-protobuf/archive/7c3773f6e3704440b445b30faa677516a45d3b60.tar.gz
@@ -22,7 +23,7 @@ source:
     target_directory: dist/submodules/protobuf  # (v1.2.0)
 
   - url: https://github.com/Jelly-RDF/pyjelly/archive/refs/tags/v${{ version }}.tar.gz
-    sha256: ed9433fa73c01ab5c9e397decb6f294cd97b31bfc2c07c43aae7933fb596c0d6
+    sha256: f246e27dd082e20f682c505224d17c5a61897545d9135596263a345988a2018a
     target_directory: src
 
 build:
@@ -39,12 +40,12 @@ requirements:
     - if: build_platform != target_platform
       then:
         - cross-python_${{ target_platform }}
-        - mypy >=${{ mypy_min }}
+        - mypy >=${{ mypy_min }},<${{ mypy_max }}
         - python
   host:
     - hatch-mypyc
     - hatchling >=1.24
-    - mypy >=${{ mypy_min }}
+    - mypy >=${{ mypy_min }},<${{ mypy_max }}
     - pip
     - python
   run:
